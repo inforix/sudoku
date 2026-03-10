@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>数独</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <main class="game">
+        <section class="board-panel">
+          <header class="board-header">
+            <div class="difficulty-bar" id="difficulty-bar" aria-label="难度选择"></div>
+            <div class="storage-rail">
+              <button class="ghost-action" id="import-button" type="button">导入题盘</button>
+              <button class="ghost-action" id="save-button" type="button">保存进度</button>
+            </div>
+          </header>
+
+          <section class="board-wrap">
+            <div class="board" id="board" aria-label="数独棋盘"></div>
+            <div class="pause-mask hidden" id="pause-mask">
+              <p>已暂停</p>
+              <span>再次点击右上角继续游戏</span>
+            </div>
+          </section>
+
+          <section class="board-footer">
+            <div class="save-card">
+              <label class="save-label" for="save-select">加载某个保存</label>
+              <div class="save-controls">
+                <select id="save-select" aria-label="选择存档"></select>
+                <button class="small-action" id="load-save-button" type="button">加载</button>
+                <button class="small-action muted" id="delete-save-button" type="button">删除</button>
+              </div>
+            </div>
+            <p class="message" id="message" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <aside class="side-panel">
+          <section class="status-card">
+            <div class="score-block">
+              <span class="score-label">得分</span>
+              <strong id="score-value">0</strong>
+            </div>
+            <div class="status-grid">
+              <div>
+                <span>自开始以来</span>
+                <strong id="filled-count">0 / 81</strong>
+              </div>
+              <div>
+                <span>错误</span>
+                <strong id="mistake-count">0 / 3</strong>
+              </div>
+              <div>
+                <span>时间</span>
+                <strong id="time-count">00:00</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="tool-row" aria-label="游戏工具">
+            <button class="tool-button" id="undo-button" type="button">撤销</button>
+            <button class="tool-button" id="erase-button" type="button">擦除</button>
+            <button class="tool-button" id="notes-button" type="button">笔记</button>
+            <button class="tool-button" id="hint-button" type="button">提示</button>
+            <button class="tool-button" id="pause-button" type="button">暂停</button>
+          </section>
+
+          <section class="number-pad" id="number-pad" aria-label="数字键盘"></section>
+
+          <section class="primary-actions">
+            <button class="primary-action" id="new-game-button" type="button">新游戏</button>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
